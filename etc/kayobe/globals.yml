@@ -61,7 +61,7 @@ os_distribution: "{{ lookup('pipe', '. /etc/os-release && echo $ID') | trim }}"
 # "noble" when os_distribution is "ubuntu".
 # NOTE: Avoids using Ansible facts to be compatible with gather_facts: false
 # yamllint disable-line rule:line-length
-os_release: "{{ 'noble' if os_distribution == 'ubuntu' else lookup('pipe', '. /etc/os-release && echo $VERSION_ID | cut -d . -f 1') | trim }}{{ '-stream' if os_distribution == 'centos' else '' }}"
+os_release: "{{ lookup('pipe', '. /etc/os-release && echo $VERSION_CODENAME') if os_distribution == 'ubuntu' else lookup('pipe', '. /etc/os-release && echo $VERSION_ID | cut -d . -f 1') | trim }}{{ '-stream' if os_distribution == 'centos' else '' }}"
 
 ###############################################################################
 # Ansible configuration.
